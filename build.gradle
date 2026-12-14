@@ -22,14 +22,14 @@ scmVersion {
     }
 }
 
-ext.rundeckVersion='6.2.0-20260908'
+ext.rundeckVersion='7.0.0-alpha1-20261211'
 defaultTasks 'clean','build'
 apply plugin: 'java'
 apply plugin: 'idea'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
     withSourcesJar()
     withJavadocJar()
 }
@@ -101,7 +101,7 @@ configurations.all {
 
 // task to copy plugin libs to output/lib dir
 task copyToLib(type: Copy) {
-    into "$buildDir/output/lib"
+    into layout.buildDirectory.dir("output/lib")
     from configurations.pluginLibs
 }
 
@@ -117,7 +117,7 @@ tasks.withType(Test).configureEach {
 }
 
 jar {
-    from "$buildDir/output"
+    from layout.buildDirectory.dir("output")
     manifest {
         def libList = configurations.pluginLibs.collect{'lib/'+it.name}.join(' ')
         attributes 'Rundeck-Plugin-Name' : 'jq Json Log Filter'
