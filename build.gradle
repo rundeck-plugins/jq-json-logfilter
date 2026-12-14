@@ -101,7 +101,7 @@ configurations.all {
 
 // task to copy plugin libs to output/lib dir
 task copyToLib(type: Copy) {
-    into "$buildDir/output/lib"
+    into layout.buildDirectory.dir("output/lib")
     from configurations.pluginLibs
 }
 
@@ -117,7 +117,7 @@ tasks.withType(Test).configureEach {
 }
 
 jar {
-    from "$buildDir/output"
+    from layout.buildDirectory.dir("output")
     manifest {
         def libList = configurations.pluginLibs.collect{'lib/'+it.name}.join(' ')
         attributes 'Rundeck-Plugin-Name' : 'jq Json Log Filter'
